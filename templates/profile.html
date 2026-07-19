@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h2 class="mb-4 fw-bold">My Profile</h2>
+
+            <div class="card p-4 mb-4">
+                <h5 class="mb-3">Account Details</h5>
+                <p><strong>Username:</strong> {{ current_user.username }}</p>
+                <p><strong>Email:</strong> {{ current_user.email }}</p>
+            </div>
+
+            <h4 class="mb-3">Order History</h4>
+            {% if orders %}
+            <div class="card p-0 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th> <!-- Added Header -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr>
+                                <td>#{{ order.id }}</td>
+                                <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td>${{ "%.2f"|format(order.total_amount) }}</td>
+                                <td><span
+                                        class="badge {% if order.status == 'Pending' %}bg-warning{% elif order.status == 'Completed' %}bg-success{% elif order.status == 'Cancelled' %}bg-danger{% else %}bg-secondary{% endif %}">{{
+                                        order.status }}</span></td>
+                                <td>
+                                    {% if order.status == 'Pending' %}
+                                    <form action="{{ url_for('cancel_order', order_id=order.id) }}" method="POST"
+                                        onsubmit="return confirm('Are you sure you want to cancel this order?');"
+                                        style="display:inline;">
+                                        <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                                    </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-secondary">You haven't placed any orders yet.</div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

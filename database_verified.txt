@@ -1,0 +1,64 @@
+DATABASE CONTENT DUMP: instance\ecommerce.db
+==================================================
+
+TABLE: product
+--------------
+Columns: id, name, description, price, image_url, category, created_at, video_url
+(1, 'Premium Wireless Headphones', 'Experience studio-quality sound with our flagship wireless headphones. Features hybrid active noise cancellation, 40-hour battery life, and plush memory foam ear cushions for all-day comfort. Engineered for the most demanding audiophiles.', 34999.0, '/static/video/headphone.jpg', 'Electronics', '2026-01-28 17:51:59.677130', '')
+(2, 'Smart Fitness Watch', "Your ultimate companion for health and fitness. Track yours heart rate, sleep patterns, and daily activities with surgical precision. Featuring a vibrant AMOLED display and a 14-day battery life, it's designed to keep up with your active lifestyle.", 15999.0, '/static/video/smartwatch.jpg', 'Electronics', '2026-01-28 17:51:59.677130', None)
+(3, 'Mechanical Keyboard', 'Elevate your typing experience with tactile precision. Our mechanical keyboard features ultra-responsive switches, customizable RGB lighting, and a durable aluminum frame. Perfect for both high-stakes gaming and professional coding.', 8999.0, '/static/video/keyboard.jpg', 'Electronics', '2026-01-28 17:51:59.677130', None)
+(4, 'Gaming Mouse', 'Dominate the competition with lightning-fast response times. Our gaming mouse features a 20,000 DPI optical sensor, lightweight ergonomic design, and programmable buttons for tailored performance in every genre.', 4500.0, '/static/video/gamingmouse.jpg', 'Electronics', '2026-01-28 17:51:59.677130', None)
+(5, 'Bluetooth Speaker', "Big sound in a portable package. This rugged, waterproof speaker delivers deep bass and crystal-clear highs. Whether you're at the beach or in your living room, it's the perfect way to share your favorite music.", 3990.0, '/static/video/bluetooth.jpg', 'Electronics', '2026-01-28 17:51:59.677130', None)
+(6, '4K Monitor', 'Immerse yourself in stunning visual clarity. Our 27-inch 4K monitor features HDR10 support, IPS technology for wide viewing angles, and ultra-thin bezels. Ideal for creative professionals and entertainment enthusiasts alike.', 35000.0, '/static/video/monitor.jpg', 'Electronics', '2026-01-28 17:51:59.677130', None)
+(7, 'Tablet Pro', "The most powerful tablet for work and play. Featuring a brilliant 12.9-inch display, desktop-class performance, and support for professional accessories. It's the ultimate tool for sketching, editing, and multitasking on the go.", 62000.0, '/static/video/tablet.jpg', 'Electronics', '2026-01-28 17:51:59.677130', None)
+
+==================================================
+
+TABLE: user
+-----------
+Columns: id, username, email, password_hash, is_admin, created_at
+(1, 'admin', 'admin@example.com', 'scrypt:32768:8:1$TuCKEsc84YFOBhPo$74d5fae11fab31b187cd72d41c26aad89a639276c3e7a2ea1df25824f463e0494f1d1fb198e860e93c8384c85386499d2b71522c6ba59e4022d59acccbbbce24', 1, '2025-12-26 07:05:49.206296')
+(3, 'ss', 'bharathseervi1002@gmail.com', 'scrypt:32768:8:1$eU4HswtwulLHUtta$642f4dbe61a74f1841cf77048e289e00b6bf428a26c536ed92b0e2b42da8be16787486d1edfb48733e63212f2a4965b504a9fe3391697612ba5ad1e2ded5099c', 0, '2025-12-26 08:14:32.485676')
+(4, 'kiran', 'kiran123@gmail.com', 'scrypt:32768:8:1$mEjo97pvLrf0Z4Hn$96efa234ca646aa0e3cd7b6b3a4ebd9f6b5768a8e3a384b0a60ba1c436ec7cce669b6648ad7f6b91846b7c23d468373b83de166984634f14b542b4ab3b1e7d83', 0, '2025-12-31 08:38:54.444756')
+(5, 'Kumar', 'Kumar123@gmail.com', 'scrypt:32768:8:1$g2tlF4fLExYhIiHj$52d474a2be9b4b30a93eb75e1543e6e80274d94b3c6362c756c85bda17a203277e9418fa0c1a19242241acece83db16a45d2f795208eab63af7638d13e665f92', 0, '2025-12-31 08:45:46.459296')
+(6, 'chethan', 'chethan@example.com', 'scrypt:32768:8:1$PbkX1qEqF0PxxOBO$5d059b102fac866701684fbbb942ffe40d4d79ac18362a06369a7328950d9fded09271cec29a037cc3c82e5e5e5b9336b19c92f8a143585a94ac4e98ad7746e5', 0, '2025-12-31 09:01:30.268604')
+(7, 'c', 'c@gmail.com', 'scrypt:32768:8:1$49VTkzFMCgCObOrt$434aaacde33218e74c080906ff802541c719ccd21c65d223f15803d224f8ccb7ab11de8e98fb892e1961caea7b87f76f6b3cae1877b4c444c1295b7ec1873095', 0, '2025-12-31 09:03:49.346889')
+(8, 's', 's@gmail.com', 'scrypt:32768:8:1$fiz2HPYaGItwwnco$fb42b25a46458fa3797abebe06013e5cccce294d5f4e3f64786e671481e80e259651ddb8c61a8520fe445b9f691f473482c0d90b4301515a03119bf477aee346', 0, '2025-12-31 09:19:23.498645')
+(9, 'Bharath', 'admin@nexus.com', 'scrypt:32768:8:1$13InRKJCzFqJbqKW$2a453ccdb5962b2f7725d268634e0d0cb4bd516564b5b475d84f22abef4fac6d74434631777da95acd6b27316a5aa11f0d6a1ac8642a8e6b45ae19b33d6c025b', 1, '2025-12-31 09:34:33.977022')
+
+==================================================
+
+TABLE: order
+------------
+Columns: id, user_id, customer_name, customer_email, total_amount, status, created_at, shipping_address, city, zip_code
+(1, 2, 'Bharath', 'bharathc.mca25@rvce.edu.in', 599.98, 'Pending', '2025-12-26 07:56:39.239065', None, None, None)
+(2, 3, 'ss', 'bharathseervi1002@gmail.com', 1100.0, 'Cancelled', '2025-12-26 08:15:09.879580', None, None, None)
+(3, 4, 'kiran', 'kiran123@gmail.com', 299.99, 'Cancelled', '2025-12-31 08:39:37.965959', None, None, None)
+(4, 4, 'kiran', 'kiran123@gmail.com', 120.0, 'Pending', '2025-12-31 08:42:41.028985', None, None, None)
+(5, 5, 'Kumar', 'Kumar123@gmail.com', 299.99, 'Pending', '2025-12-31 08:46:29.821962', None, None, None)
+(6, 6, 'Chethan', 'chethan@example.com', 199.0, 'Pending', '2025-12-31 09:02:50.838856', 'no 65 5th main road vijayanagar', 'Bengaluru', '560096')
+(7, 6, 'Chethan', 'chethan@example.com', 199.0, 'Pending', '2025-12-31 09:03:10.577649', 'no 65 5th main road vijayanagar', 'Bengaluru', '560096')
+(8, 7, 'C', 'c@gmail.com', 199.0, 'Pending', '2025-12-31 09:04:32.688113', 'dfdg', 'Bengaluru', '560096')
+(9, 7, 'C', 'c@gmail.com', 199.0, 'Pending', '2025-12-31 09:06:42.024720', 'ggg', 'Bengaluru', '560096')
+(10, 7, 'C', 'c@gmail.com', 199.0, 'Pending', '2025-12-31 09:09:23.174125', 'ds', 'Bengaluru', '560096')
+(11, 9, 'C', 'c@gmail.com', 24999.0, 'Pending', '2026-02-10 04:52:28.440770', '23 studio', 'Bengaluru', '560096')
+
+==================================================
+
+TABLE: order_item
+-----------------
+Columns: id, order_id, product_id, quantity, price_at_purchase
+(1, 1, 1, 2, 299.99)
+(2, 2, 8, 2, 550.0)
+(3, 3, 1, 1, 299.99)
+(4, 4, 3, 1, 120.0)
+(5, 5, 1, 1, 299.99)
+(6, 6, 2, 1, 199.0)
+(7, 7, 2, 1, 199.0)
+(8, 8, 2, 1, 199.0)
+(9, 9, 2, 1, 199.0)
+(10, 10, 2, 1, 199.0)
+(11, 11, 1, 1, 24999.0)
+
+==================================================
+

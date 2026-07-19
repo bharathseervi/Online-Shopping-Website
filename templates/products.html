@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container py-4">
+    <div class="row">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3">
+            <div class="card p-3">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">Filters</h5>
+
+                <div class="mb-4">
+                    <h6 class="text-uppercase small fw-bold text-muted mb-2">Categories</h6>
+                    <div class="list-group list-group-flush">
+                        <a href="{{ url_for('products') }}"
+                            class="list-group-item list-group-item-action border-0 ps-0 py-1 {% if not current_category %}active{% endif %}">
+                            All Products
+                        </a>
+                        {% for cat in all_categories %}
+                        <a href="{{ url_for('products', category=cat) }}"
+                            class="list-group-item list-group-item-action border-0 ps-0 py-1 {% if current_category == cat %}active{% endif %}">
+                            {{ cat }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="text-uppercase small fw-bold text-muted mb-2">Price</h6>
+                    <div class="d-flex align-items-center gap-2">
+                        <select class="form-select form-select-sm">
+                            <option>Min</option>
+                            <option>₹1000</option>
+                        </select>
+                        <span class="text-muted">to</span>
+                        <select class="form-select form-select-sm">
+                            <option>₹50000+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="text-uppercase small fw-bold text-muted mb-2">Customer Ratings</h6>
+                    <div class="form-check small mb-1">
+                        <input class="form-check-input" type="checkbox" id="rate4">
+                        <label class="form-check-label" for="rate4">4★ & above</label>
+                    </div>
+                    <div class="form-check small mb-1">
+                        <input class="form-check-input" type="checkbox" id="rate3">
+                        <label class="form-check-label" for="rate3">3★ & above</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product List -->
+        <div class="col-lg-9">
+            <div class="card p-3 mb-3">
+                <nav aria-label="breadcrumb" class="small mb-2">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}"
+                                class="text-decoration-none">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ current_category or 'All Products' }}
+                        </li>
+                    </ol>
+                </nav>
+                <h1 class="h4 fw-bold mb-3">
+                    {% if request.args.get('q') %}
+                    Search results for "{{ request.args.get('q') }}"
+                    {% else %}
+                    {{ current_category or 'All Products' }}
+                    {% endif %}
+                    <span class="small text-muted fw-normal ms-2">(Showing {{ products|length }} products)</span>
+                </h1>
+
+                <div class="d-flex gap-4 border-bottom pb-2 small">
+                    <span class="fw-bold">Sort By</span>
+                    <a href="#"
+                        class="text-decoration-none text-primary border-bottom border-primary pb-2">Popularity</a>
+                    <a href="#" class="text-decoration-none text-muted">Price -- Low to High</a>
+                    <a href="#" class="text-decoration-none text-muted">Price -- High to Low</a>
+                    <a href="#" class="text-decoration-none text-muted">Newest First</a>
+                </div>
+            </div>
+
+            {% if products %}
+            <div class="bg-white">
+                {% for product in products %}
+                <div class="product-card-horizontal">
+                    <div class="product-image-container">
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}">
+                            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                        </a>
+                    </div>
+                    <div class="product-info-container">
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="text-decoration-none">
+                            <h5 class="product-title">{{ product.name }}</h5>
+                        </a>
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="product-rating">4.4 ★</span>
+                            <span class="small text-muted fw-bold">3,061 Ratings & 301 Reviews</span>
+                        </div>
+                        <ul class="product-specs">
+                            <li>{{ product.description[:100] }}...</li>
+                            <li>High quality material</li>
+                            <li>1 Year Warranty</li>
+                        </ul>
+                    </div>
+                    <div class="product-price-container">
+                        <div class="d-flex align-items-center">
+                            <span class="price-main">₹{{ product.price|int }}</span>
+                        </div>
+                        <div class="small mb-3">
+                            <span class="price-old">₹{{ (product.price * 1.5)|int }}</span>
+                            <span class="price-discount">50% off</span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST"
+                                class="m-0">
+                                <button type="submit" class="btn btn-primary w-100 py-2">
+                                    <i class="bi bi-cart-plus me-2"></i>ADD TO CART
+                                </button>
+                            </form>
+                            {% if current_user.is_authenticated and current_user.is_admin %}
+                            <div class="d-flex gap-2">
+                                <a href="{{ url_for('edit_product', product_id=product.id) }}"
+                                    class="btn btn-sm btn-outline-warning flex-grow-1">Edit</a>
+                                <form action="{{ url_for('delete_product', product_id=product.id) }}" method="POST"
+                                    class="flex-grow-1 m-0" onsubmit="return confirm('Delete?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger w-100">Delete</button>
+                                </form>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="card text-center py-5">
+                <i class="bi bi-search display-1 text-muted opacity-50 mb-3"></i>
+                <h3>No products found</h3>
+                <p class="text-muted">Try adjusting your filters.</p>
+                <a href="{{ url_for('products') }}" class="btn btn-primary px-4">Clear All</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card p-4 p-md-5 shadow-lg">
+                <h2 class="mb-4 fw-bold">{{ action }} Product</h2>
+
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Product Name</label>
+                        <input type="text" class="form-control bg-dark text-white border-secondary" id="name"
+                            name="name" value="{{ product.name if product else '' }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <input type="text" class="form-control bg-dark text-white border-secondary" id="category"
+                            name="category" value="{{ product.category if product else '' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Price ($)</label>
+                        <input type="number" step="0.01" class="form-control bg-dark text-white border-secondary"
+                            id="price" name="price" value="{{ product.price if product else '' }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image_url" class="form-label">Image URL</label>
+                        <input type="url" class="form-control bg-dark text-white border-secondary" id="image_url"
+                            name="image_url" value="{{ product.image_url if product else '' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="video_url" class="form-label">Video URL</label>
+                        <input type="url" class="form-control bg-dark text-white border-secondary" id="video_url"
+                            name="video_url" value="{{ product.video_url if product else '' }}"
+                            placeholder="https://example.com/video.mp4">
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control bg-dark text-white border-secondary" id="description"
+                            name="description" rows="4">{{ product.description if product else '' }}</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-light px-4">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-5 rounded-pill fw-bold">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

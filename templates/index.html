@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Featured Products -->
+<section class="container py-4">
+    <div class="card p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="h4 fw-bold mb-0">Featured Products</h2>
+            <a href="{{ url_for('products') }}" class="btn btn-primary btn-sm px-4">View All</a>
+        </div>
+    </div>
+
+    {% if featured_products %}
+    <div class="bg-white card">
+        {% for product in featured_products %}
+        <div class="product-card-horizontal">
+            <div class="product-image-container">
+                <a href="{{ url_for('product_detail', product_id=product.id) }}">
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                </a>
+            </div>
+            <div class="product-info-container">
+                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="text-decoration-none">
+                    <h5 class="product-title">{{ product.name }}</h5>
+                </a>
+                <div class="d-flex align-items-center mb-2">
+                    <span class="product-rating">4.5 ★</span>
+                    <span class="small text-muted fw-bold">1,250 Ratings & 150 Reviews</span>
+                </div>
+                <ul class="product-specs">
+                    <li>{{ product.description[:100] }}...</li>
+                    <li>Premium Quality</li>
+                    <li>Best in Class Performance</li>
+                </ul>
+            </div>
+            <div class="product-price-container">
+                <div class="d-flex align-items-center">
+                    <span class="price-main">₹{{ product.price|int }}</span>
+                </div>
+                <div class="small mb-3">
+                    <span class="price-old">₹{{ (product.price * 1.4)|int }}</span>
+                    <span class="price-discount">40% off</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST" class="m-0">
+                        <button type="submit" class="btn btn-primary w-100 py-2">
+                            <i class="bi bi-cart-plus me-2"></i>ADD TO CART
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card text-center py-5">
+        <p class="text-muted">No featured products available at the moment.</p>
+    </div>
+    {% endif %}
+</section>
+
+<!-- Features Info -->
+<section class="container py-4">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card p-4 h-100 text-center">
+                <i class="bi bi-truck fs-1 text-primary mb-3"></i>
+                <h5 class="fw-bold">Free & Fast Delivery</h5>
+                <p class="small text-muted">Free shipping on all orders over ₹500</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-4 h-100 text-center">
+                <i class="bi bi-shield-check fs-1 text-primary mb-3"></i>
+                <h5 class="fw-bold">100% Authentic</h5>
+                <p class="small text-muted">Direct from official brands and sellers</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-4 h-100 text-center">
+                <i class="bi bi-arrow-left-right fs-1 text-primary mb-3"></i>
+                <h5 class="fw-bold">Easy Returns</h5>
+                <p class="small text-muted">10-day replacement policy</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
